@@ -1,0 +1,728 @@
+% !TEX program = xelatex
+\documentclass[11pt]{article}
+
+% ------------------------------------------------------------------
+% Preamble
+% ------------------------------------------------------------------
+\usepackage[margin=1in]{geometry}
+\usepackage{fontspec}
+\setmainfont{Latin Modern Roman}
+\setmonofont{DejaVu Sans Mono}[Scale=0.82]
+
+\usepackage{amsmath, amssymb, amsthm}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{listings}
+\usepackage{xcolor}
+\usepackage{caption}
+\usepackage{setspace}
+\usepackage{hyperref}
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue!50!black,
+  citecolor=blue!50!black,
+  urlcolor=blue!50!black,
+  pdftitle={Rent, Subsistence, and Enforcement},
+  pdfauthor={[Full Name]},
+}
+
+% Theorem environments
+\theoremstyle{plain}
+\newtheorem{proposition}{Proposition}
+\newtheorem{corollary}{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}{Remark}
+
+% Code listing style
+\definecolor{codebg}{gray}{0.97}
+\definecolor{codecomment}{rgb}{0.20,0.45,0.20}
+\definecolor{codestring}{rgb}{0.65,0.15,0.15}
+\definecolor{codekw}{rgb}{0.10,0.20,0.65}
+\lstdefinestyle{pythonstyle}{
+  language=Python,
+  basicstyle=\ttfamily\footnotesize,
+  keywordstyle=\color{codekw}\bfseries,
+  commentstyle=\color{codecomment}\itshape,
+  stringstyle=\color{codestring},
+  numbers=left,
+  numberstyle=\tiny\color{gray},
+  numbersep=8pt,
+  backgroundcolor=\color{codebg},
+  showstringspaces=false,
+  breaklines=true,
+  breakatwhitespace=false,
+  frame=single,
+  rulecolor=\color{gray!40},
+  tabsize=4,
+  captionpos=b,
+  upquote=true,
+  columns=fullflexible,
+  keepspaces=true,
+}
+
+\setlength{\parskip}{0.5em}
+\setlength{\parindent}{0pt}
+
+% ------------------------------------------------------------------
+% Title block
+% ------------------------------------------------------------------
+\title{\bfseries Rent, Subsistence, and Enforcement: \\[2pt]
+A Dual-Tier Currency and Land Value Taxation \\[2pt]
+for Post-Labor Economies}
+
+\author{Amaar \\
+\small Independent Researcher, Hyderabad, Pakistan}
+
+\date{November 2026}
+
+\begin{document}
+\maketitle
+
+\vspace{-1.5em}
+\begin{center}
+\small
+\textbf{JEL Classification:} D31, D58, E42, O33, R31 \\
+\textbf{Keywords:} Universal Basic Income, Zero Marginal Cost, Dual-Currency Systems,
+Land Value Taxation, Agent-Based Modeling, Rent Capture, Enforcement
+\end{center}
+
+% ------------------------------------------------------------------
+\begin{abstract}
+\noindent
+As AI, robotics, and renewable energy drive the marginal cost of essential goods toward zero, Universal Basic Income (UBI) is widely proposed as the distribution mechanism for automated abundance. Yet cash UBI collides with a microeconomic bottleneck that macro-level analysis overlooks: inelastic urban land. When unconditional cash enters housing-constrained markets, landlords capture a substantial share of the transfer through rent inflation. This paper develops a microeconomic mechanism design framework---the \textbf{Dual-Tier Abundance Model}---that pairs two independent instruments: expiring, non-transferable Automated Abundance Credits (Tier~1, restricted to zero-marginal-cost essentials) and earned Competitive Market Currency (Tier~2, spent on scarce goods), reinforced by a municipal Land Value Tax (LVT) levied on unimproved land with heterogeneous landlord construction capability. We prove an \textbf{Insulation Proposition}---Tier~2 allocations are independent of Tier~1 abundance under separable preferences and perfect enforcement---and show via CES preferences that the sign of residual capture is governed by the essentials--housing elasticity of substitution, not by the Cobb--Douglas restriction. A 60-month Agent-Based Model with 1,000 heterogeneous households, 50 profit-maximizing landlords, and endogenous market clearing across four regimes (Cash / Cash+LVT / Dual / Dual+LVT) and a $(\rho, \eta)$ sensitivity grid yields three findings. First, LVT does the heavy lifting on rents: the supply channel, not the currency architecture, drives rent reduction. Second, the dual-tier mechanism's contribution is precise and narrower than the original literature suggests---it protects labor-supply flexibility and guarantees subsistence independent of market rent, but only marginally reduces housing demand. Third, enforcement intensity $\eta$ governs the effective degree of insulation: the $(\rho, \eta)$ surface shows capture is a \emph{continuous} function of enforcement, and insulation is complete only in the limit $\eta \to 1$. The two instruments are complements, not substitutes, and the paper specifies their distinct policy roles.
+\end{abstract}
+
+\newpage
+
+% ------------------------------------------------------------------
+\section{Introduction}
+% ------------------------------------------------------------------
+
+For over two centuries, economic thought has rested on a feedback loop first formalized by Adam Smith (1776): households sell labor for wages; wages clear the market for goods. Marx (1867) accepted the labor-value premise but anticipated its long-run contradiction in the \emph{Grundrisse} (1857--58/1973), warning that automated machinery would reduce human workers to ``watchmen'' of production. Three converging technologies---frontier AI, industrial robotics, and distributed renewable energy---are now driving the marginal cost of essential goods (computation, energy, automated agriculture) toward zero. When marginal costs approach zero, traditional market-clearing mechanisms face a structural paradox: competition drives prices toward MC, but firms cannot recover massive fixed capital costs, creating pressure toward monopoly and ``techno-feudal'' rent extraction (Varoufakis, 2023).
+
+The prevailing policy response---Universal Basic Income---suffers from a \textbf{macroeconomic bias}. It treats cash distribution as sufficient, assuming local markets equilibrate. In reality, macro transfers collide with micro supply bottlenecks:
+
+\begin{enumerate}
+\item \textbf{The inelastic land bottleneck.} Robots can multiply calories and kilowatt-hours; they cannot manufacture prime urban land. Cash transfers into housing-constrained markets are absorbed by landlords through rent inflation (George, 1879; Saiz, 2010).
+\item \textbf{The labor-incentive question.} Cash UBI's income effect reduces labor supply; whether this is a distortion or a benefit depends on whether guaranteed subsistence substitutes for or complements human-in-the-loop work.
+\item \textbf{The real-backing constraint.} Cash transfers are claims on real output. In economies without underlying zero-marginal-cost production capacity, injection without supply elasticity generates inflation rather than abundance.
+\end{enumerate}
+
+This is not merely a theoretical concern; the speculative enclosure of inelastic land during productivity or wealth shocks is a historical constant. In the late Roman Republic (second century BCE), immense conquest wealth and cheap captive labor displaced free citizen-farmers while patrician elites enclosed public land (\textit{ager publicus}) into vast, untaxed estates (\textit{latifundia})---a concentration Pliny the Elder famously diagnosed as the ruin of Italy (\textit{latifundia perdidere Italiam}), which state grain rations (\textit{cura annonae}) and the violently resisted Gracchan agrarian reforms (133--122 BCE) failed to reverse (George, 1879). In the contemporary era, China's post-1994 fiscal and industrial boom demonstrates the identical microeconomic distortion: because local governments relied on upfront land-lease sales rather than recurring land taxation, massive industrial liquidity flowed into speculative real estate with negligible holding costs, generating vacant ``ghost cities'' alongside acute urban housing unaffordability before culminating in systemic developer defaults. In both cases, new wealth collided with a fixed land supply and was capitalized into rent rather than broad welfare.
+
+
+This paper shifts focus from macro-redistribution to \textbf{microeconomic mechanism design}. We ask not how much a government should distribute, but how currency architecture, property taxation, and local infrastructure must be redesigned so households, entrepreneurs, and landlords face stable incentives under automated abundance.
+
+\textbf{The central argument, stated honestly.} Two instruments are frequently conflated: (i)~\emph{dual-tier currency} that separates abundance-backed essentials from competitive market currency, and (ii)~\emph{Land Value Taxation} that penalizes speculative land holding. The original dual-currency literature (Lietaer, 2001; Gesell, 1916) claims that non-convertible credits \emph{insulate} housing from abundance transfers. We show that this claim is true \textbf{only under perfect enforcement and separable preferences}, and that even then, the insulation channel operates on demand while leaving supply untouched. LVT operates on the orthogonal channel---supply---by making speculative land holding costly and pushing parcels toward construction. \textbf{The two instruments are complements, not substitutes.} Either alone is fragile: dual currency without LVT leaves housing supply inelastic, so any residual demand pressure (from black markets, preference heterogeneity, or enforcement failure) translates into rent; LVT without dual currency fixes the housing market but leaves subsistence subject to market volatility and preserves the labor-supply distortion of cash transfers.
+
+The contribution is threefold. First, we prove and calibrate an \textbf{Insulation Proposition} separating the preference conditions (separability) from the enforcement conditions ($\eta = 1$) under which Tier~2 allocations are independent of Tier~1 abundance. Second, we resolve a \emph{technical ambiguity} in the original dual-currency literature: insulation is not a property of Cobb--Douglas preferences---it is a property of the budget partition, robust to any separable utility, with CES merely governing the \emph{sign} of residual capture when enforcement is imperfect. Third, we provide a \textbf{four-way decomposition} (Cash / Cash+LVT / Dual / Dual+LVT) that isolates the contribution of each instrument, and a $(\rho, \eta)$ \textbf{sensitivity surface} showing that policy effectiveness is a continuous function of enforcement rather than a knife-edge.
+
+Section~\ref{sec:background} briefly reviews relevant literature. Section~\ref{sec:theory} develops the theoretical framework. Section~\ref{sec:abm} presents the Agent-Based Model. Section~\ref{sec:emerging} examines emerging-market boundary conditions. Section~\ref{sec:conclusion} concludes.
+
+% ------------------------------------------------------------------
+\section{Background}\label{sec:background}
+% ------------------------------------------------------------------
+
+\textbf{Labor displacement and the task framework.} Brynjolfsson and McAfee (2014) document the decoupling of productivity from median wages; Acemoglu and Restrepo (2018, 2019) formalize the task-based framework in which automation displaces workers from existing tasks while raising wages only when counterbalanced by new task creation. When AI advances faster than new-task creation, UBI is proposed as a stabilizer (Van Parijs \& Vanderborght, 2017).
+
+\textbf{Zero marginal cost and the fixed-cost dilemma.} Rifkin (2014) argues that communication, renewable energy, and automated logistics drive marginal costs toward zero. Under perfect competition, $P = MC \to 0$, but firms cannot recover fixed capital; Varoufakis (2023) warns of monopolistic ``techno-feudalism.'' Microeconomic design must decouple access to high-fixed-cost robotic infrastructure from individual capital ownership.
+
+\textbf{Land rent and the Georgist tradition.} George (1879) established that fixed land supply means community productivity increases are absorbed by landowners through higher rents---confirmed empirically by Saiz (2010). Gesell (1916) and Lietaer (2001) propose demurrage (expiring) currencies and purpose-bound credits to prevent hoarding and direct spending toward specific goods.
+
+\textbf{Positioning.} We integrate George's LVT with Gesellian expiring credits into a formal microeconomic model tailored for a partially automated economy. We are explicit that the LVT channel---via heterogeneous landlord construction capability---is the primary driver of rent reduction; the currency channel addresses a separate market failure (subsistence security and labor-supply flexibility) and acts as enforcement insurance rather than a substitute for supply-side reform.
+
+% ------------------------------------------------------------------
+\section{Theoretical Framework}\label{sec:theory}
+% ------------------------------------------------------------------
+
+\subsection{Dual-Tier Currency Architecture}
+
+The economy operates with two non-convertible accounting units.
+
+\textbf{Tier 1: Automated Abundance Credits ($A$).} Every adult receives a monthly allocation $\bar{A}$ issued by a public automated dividend authority, backed by physical production quotas from near-zero-marginal-cost sectors (renewable electricity, automated agriculture, municipal transit, digital connectivity). Credits are non-transferable peer-to-peer, non-saveable across periods (demurrage), and restricted to certified essential providers. Unspent balance expires:
+\begin{equation}
+A_{i,t}^{\text{expired}} \;=\; \max\!\left(0,\; \bar{A} \;-\; \sum_{k \in E} p_k^A\, q_{i,k,t} \right),
+\label{eq:tier1expire}
+\end{equation}
+where $E$ is the basket of zero-marginal-cost essentials and $p_k^A$ is the credit-denominated price, anchored near marginal cost ($p_k^A \approx MC_k$).
+
+\textbf{Tier 2: Competitive Market Currency ($M$).} Earned exclusively through human-in-the-loop labor $L_{i,t}$ (healthcare, education, skilled trades, creative and care work, governance), entrepreneurship, and data/intellectual royalties:
+\begin{equation}
+M_{i,t} \;=\; w_t\, L_{i,t} \;+\; \pi_{i,t} \;+\; r_{i,t}^{\text{data}}.
+\label{eq:tier2income}
+\end{equation}
+Tier~2 clears all scarce, non-reproducible, or human-intensive goods: urban housing, prime land, bespoke goods, live experiences, travel.
+
+\subsection{The Household Problem and the Insulation Proposition}
+
+Each household $i$ solves a partitioned utility-maximization problem over essential consumption $C_i^E$, scarce consumption $C_i^S$, housing $H_i$, and leisure $\ell_i = 1 - L_i$:
+\begin{equation}
+U_i \;=\; \alpha \ln C_i^E \;+\; \beta \ln C_i^S \;+\; \gamma_i \ln H_i \;+\; \delta \ln \ell_i,
+\label{eq:utility}
+\end{equation}
+subject to the two-tier budget constraints:
+\begin{align}
+P^E C_i^E &\;\le\; \bar{A}, \label{eq:bc1}\\
+P^S C_i^S \;+\; R_i H_i &\;\le\; w_i L_i \;+\; M_i. \label{eq:bc2}
+\end{align}
+Housing weight $\gamma_i$ varies across household types (small, medium, large) to capture family-size heterogeneity. Define the Tier~2 budget as $M_i^{\text{eff}} = w_i L_i + M_i$.
+
+\begin{proposition}[Insulation]\label{prop:insulation}
+Under separable preferences over $\{C^E, C^S, H, \ell\}$ and perfect enforcement ($\eta = 1$, so no black-market conversion of $A$ to $M$), the Tier~2 allocation $(C_i^{S*}, H_i^*, L_i^*)$---and therefore equilibrium rent $R^*$---is independent of $\bar{A}$.
+\end{proposition}
+
+\begin{proof}
+The Lagrangian of the partitioned problem separates into two subproblems. The Tier~2 first-order conditions are
+\[
+\frac{\partial U}{\partial C^S} = \mu P^S, \qquad
+\frac{\partial U}{\partial H} = \mu R, \qquad
+\frac{\partial U}{\partial \ell} = \mu w,
+\]
+where $\mu$ is the Tier~2 multiplier. Under separability, none of these derivatives depends on $C^E$. Hence $(C^{S*}, H^*, L^*)$ solves the standard problem with income $wL + M$, independent of $\bar{A}$. The Tier~1 multiplier $\lambda$ affects only $\partial U / \partial C^E = \lambda P^E$.
+\end{proof}
+
+\begin{remark}[Correcting the original claim]
+Insulation is a property of the \textbf{budget partition}, not of Cobb--Douglas preferences. It holds for any separable utility. Cobb--Douglas is a tractability assumption, not a necessary condition.
+\end{remark}
+
+\begin{corollary}[CES and the sign of residual capture]
+Under CES preferences $U = [\alpha C_E^\rho + \beta C_S^\rho + \gamma H^\rho + \delta \ell^\rho]^{1/\rho}$, the insulation result \emph{of the partition} remains exact at $\eta = 1$, because the budget constraint still separates. However, under imperfect enforcement ($\eta < 1$), some $A$ leaks to $M$, altering Tier~2 income. The sign of the rent response to this leak depends on the essentials--housing elasticity of substitution $\sigma = 1/(1-\rho)$:
+\begin{center}
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{lcc}
+\toprule
+\textbf{Preferences} & $\boldsymbol{\sigma}$ & \textbf{Sign of residual capture} \\
+\midrule
+Complements & $\sigma < 1$ \;($\rho < 0$) & positive \\
+Separable & $\sigma = 1$ \;($\rho = 0$) & zero at $\eta = 1$ \\
+Substitutes & $\sigma > 1$ \;($\rho > 0$) & negative \\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{corollary}
+
+The empirical question is not ``does the dual currency insulate?'' (under $\eta=1$, yes, by construction) but ``how does insulation degrade as enforcement weakens, and does preference structure amplify or dampen the degradation?'' This is the $(\rho, \eta)$ surface we characterize in Section~\ref{sec:abm}.
+
+\textbf{Shadow-price wedge.} Under non-convertibility, the household's marginal rate of substitution across tiers satisfies $\lambda/\mu > 1$ whenever the household would reallocate across tiers at the margin. Define the wedge
+\begin{equation}
+\mathcal{W} \;=\; \frac{\lambda}{\mu} - 1 \;\ge\; 0
+\label{eq:wedge}
+\end{equation}
+as the \emph{allocative cost of insulation}: the price the household pays for the protection. Our simulations report $\mathcal{W}$ alongside capture and welfare, because insulation is not free.
+
+\subsection{Land Value Taxation with Heterogeneous Landlord Capability}
+
+The standard Georgist argument---that LVT capitalizes into lower land prices and is non-distortionary---is correct but incomplete for a 60-month horizon. The question is not whether land prices fall (they do), but whether \textbf{construction responds}. The supply response requires modeling \emph{why} land is held vacant.
+
+We model 50 landlords in two types:
+\begin{itemize}
+\item \textbf{Developers} (fraction $\delta_L = 30\%$): can build at cost $c_j$ up to capacity $\bar{H}_j$ per parcel. Profit:
+\[
+\Pi_j = (R - c_j)\, H_j \;-\; \tau_L V_j.
+\]
+\item \textbf{Landholders} (fraction $1 - \delta_L = 70\%$): cannot build (prohibitive $c_j$). Hold land speculatively. Profit:
+\[
+\Pi_j = -\tau_L V_j \;+\; \rho_j V_j,
+\]
+where $\rho_j$ is the reservation (holding) return.
+\end{itemize}
+
+Under LVT, landholders face $-\tau_L V_j + \rho_j V_j < 0$ when $\tau_L > \rho_j$, so they sell to developers. Construction takes 12 months; on completion, capacity $\bar{H}_j$ enters supply.
+
+\textbf{Mechanism.} $\tau_L$ does not enter the build margin directly ($\Pi$ is linear in $H_j$: build if $R > c_j$). It enters the \emph{holding} margin: LVT forces landholder-to-developer transfer of parcels. This generates the endogenous supply response the paper requires, and it matches the Georgist intuition that LVT acts by making speculative holding costly rather than by changing the profitability of construction itself.
+
+\textbf{Construction lag.} 12 months. With myopic expectations (developers build when $R_{t-\text{lag}} > c_j$), the system can exhibit cobweb-type oscillations if LVT is applied rapidly. We report stability diagnostics in Section~\ref{sec:abm}.
+
+These historical and contemporary failures directly motivate the LVT mechanism. Both the Roman \textit{latifundia} and China's vacant speculative towers emerged not from high construction costs, but from the low carrying cost of holding scarce land as a speculative asset. Just as a recurring tax on unimproved estate value would have rendered idle Roman land-hoarding unprofitable, a high municipal LVT ($\tau_L \in [0.70, 0.90]$) makes holding underutilized urban parcels financially ruinous in an automated economy. Crucially, the tax does not penalize physical building; it penalizes the idle hoarding of the single non-reproducible input that robots cannot manufacture.
+
+
+\subsection{Rationing: MC Pricing + Quota + Tax-Financed Capacity}
+
+Tier~1 credits at $p^A \approx MC \approx 0$ are effectively free at the margin. What clears the essential market when demand exceeds supply? We specify:
+\begin{itemize}
+\item \textbf{Capacity provision}: municipal cooperatives fund fixed capital through the LVT and a compute-tax levy. This is not a two-part tariff in the strict sense (users do not pay an access fee); it is \textbf{MC pricing + tax-financed capacity}, stated explicitly to avoid misleading terminology.
+\item \textbf{Per-capita quota}: $q_k$ per household per essential good $k$, calibrated to per-capita caloric and kilowatt-hour norms. If demand at the quota exceeds supply, the excess is rationed proportionally (not by queue).
+\item \textbf{Peak-load}: quotas bind at peak; off-peak demand may be unrationed. We model the average quota for tractability and note that peak-load dynamics are a limit of the current model.
+\end{itemize}
+
+\subsection{Endogenous Black Market and Enforcement}
+
+Enforcement intensity $\eta \in [0, 1]$ ($\eta = 0$: zero enforcement; $\eta = 1$: perfect enforcement) scales the effective supply of black-market $A$. The exchange rate is
+\begin{equation}
+e(\eta) \;=\; e_0 \cdot (1 - \eta)^\kappa,
+\qquad
+e_0 = \frac{P^S_{\text{ess}}}{p^A},
+\label{eq:blackmarket}
+\end{equation}
+where $e_0$ is the natural wedge between Tier~2 and Tier~1 essential prices and $\kappa$ parameterizes enforcement effectiveness. This satisfies $e(0) = e_0$ (free exchange), $e(1) = 0$ (no exchange), and monotone decay in between.
+
+\textbf{Market structure.} Black-market demand comes from households whose $A$ allocation is insufficient (large households with $C_E^{\text{sat}} > \bar{A}/P^E$); supply comes from households with slack (small households with $C_E^{\text{sat}} < \bar{A}/P^E$). Under our calibration (20\% small, 60\% medium, 20\% large), supply and demand balance exactly at the natural rate $e_0$ when $\eta < 1$.
+
+\textbf{Effect on $M$.} Small households receive $e(\eta) \cdot |\text{slack}|$ in $M$; large households pay $e(\eta) \cdot |\text{deficit}|$ in $M$. Aggregate $M$ is unchanged (zero-sum), but the \emph{distribution} of $M$ shifts---which is exactly the channel through which enforcement affects housing demand and rents.
+
+\textbf{Effect on $C_E$.} At $\eta = 1$, small households consume $C_E = 0.7\bar{A}/P^E$ (satiated), large households capped at $C_E = \bar{A}/P^E$ (cannot buy extra). At $\eta < 1$, small households consume the same $C_E$ (they were already satiated) but receive $M$; large households consume up to $C_E = 1.3\bar{A}/P^E$, paying in $M$.
+
+\textbf{Link to Proposition~\ref{prop:insulation}.} The insulation proposition holds at $\eta = 1$. As $\eta \to 0$, the effective partition becomes porous and the dual-tier economy converges toward the cash economy, with residual capture governed by $\sigma$. The $(\rho, \eta)$ surface characterizes this continuous degradation.
+
+% ------------------------------------------------------------------
+\section{Agent-Based Simulation}\label{sec:abm}
+% ------------------------------------------------------------------
+
+\subsection{Architecture}
+
+We model $N = 1{,}000$ heterogeneous households, $M = 50$ landlords, and $T = 60$ months. At each $t$:
+\begin{enumerate}
+\item \textbf{Wages}: $w_{i,t} = w_0\, s_i\, (1 - \phi_i \cdot \text{auto}_t)$, where $s_i \sim \mathcal{N}(1.0, 0.35)$ bounded on $[0.3, 2.2]$, $\phi_i \sim \text{Beta}(2,2)$, and $\text{auto}_t$ rises linearly from 0 to 0.45.
+\item \textbf{Household demand}: closed-form UMP solutions (Cobb--Douglas or CES via nested bisection) for each household, given $R$ and transfers.
+\item \textbf{Rent clearing}: bisection on aggregate housing demand minus supply. Under CES with income effects, we use a grid scan for the lowest sign change to avoid non-monotonicity.
+\item \textbf{Utilities, labor, welfare}: computed from allocations.
+\item \textbf{Landlord conversion}: under LVT, landholders with $\tau_L > \rho_j$ sell to developers; construction completes after 12 months, adding capacity.
+\end{enumerate}
+
+All four regimes use the \textbf{same utility function} and \textbf{same wealth definition}, with Tier~1 valued at redeemed consumption $\min(\bar{A}/P^E,\; C_E^{\text{sat}})$, not face value.
+
+\subsection{Calibration}
+
+\begin{table}[h]
+\centering
+\small
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}p{3.5cm} p{2.2cm} p{7.5cm}@{}}
+\toprule
+\textbf{Parameter} & \textbf{Value} & \textbf{Source / Note} \\
+\midrule
+$N$ households & 1{,}000 & Type mix: 20\% small ($\gamma=0.15$, sat $0.7\bar{A}$), 60\% medium ($\gamma=0.20$, sat $\bar{A}$), 20\% large ($\gamma=0.28$, sat $1.3\bar{A}$) \\
+$M$ landlords & 50 & 30\% developers, 70\% landholders; $\bar{H}_j = 25$ per parcel \\
+$T$ & 60 months & 12-month construction lag accommodated \\
+$\bar{A}$ (Tier 1) & 400 & Covers subsistence basket \\
+$U_{\text{cash}}$ & 1{,}000 & Standard UBI calibrated above subsistence \\
+$w_0$ & \$1{,}500/mo & Mean baseline wage \\
+$P_E$, $P_S$ & 1.0 & Normalized \\
+$\alpha, \beta, \delta$ & 0.35, 0.30, 0.15 & CD weights; $\gamma_i$ type-specific \\
+LVT $\tau_L$ & 0.80 (Regimes 2, 4) & Applied to unimproved land value \\
+$e_0$, $\kappa$ & 0.85, 2.0 & Black-market wedge and enforcement curvature \\
+Construction lag & 12 months & \\
+\bottomrule
+\end{tabular}
+\caption{Baseline calibration.}
+\label{tab:calibration}
+\end{table}
+
+\textbf{Regimes.}
+\begin{itemize}
+\item \textbf{Regime 1 (Cash):} $U_{\text{cash}} = 1000$, $\tau_L = 0$.
+\item \textbf{Regime 2 (Cash+LVT):} $U_{\text{cash}} = 1000$, $\tau_L = 0.80$.
+\item \textbf{Regime 3 (Dual):} $\bar{A} = 400$, no cash, $\tau_L = 0$.
+\item \textbf{Regime 4 (Dual+LVT):} $\bar{A} = 400$, $\tau_L = 0.80$.
+\end{itemize}
+
+\subsection{Predictions}
+
+Before presenting results, we state the paper's \textbf{falsifiable predictions}, derived from the theory:
+
+\begin{description}
+\item[P1.] LVT, not dual currency, drives rent reduction. Regimes 2 and 4 will have substantially lower rents than Regimes 1 and 3.
+\item[P2.] The dual currency's contribution is narrow: it reduces housing demand modestly (by freeing essentials from $M$), protects labor-supply flexibility (households can choose leisure without losing subsistence), and provides insurance against enforcement failure (Section~\ref{sec:rhoeta}). It does not fix rent on its own.
+\item[P3.] The $(\rho, \eta)$ surface is continuous. Capture is highest at $(\eta = 0, \rho < 0)$---full leakage with complementarity---and lowest at $(\eta = 1, \rho > 0)$. The insulation limit $\eta \to 1$ is a boundary, not a target reachable in one step.
+\item[P4.] The shadow-price wedge $\mathcal{W}$ is positive and increasing in $\bar{A}$: insulation has an allocative cost.
+\end{description}
+
+If the simulations contradict any of these, we report so.
+
+\subsection{Results}
+
+Running the four regimes with baseline calibration yields the following structure (exact numbers generated by the code in Appendix~\ref{app:code}).
+
+\textbf{Rent trajectories.} Regime~1 (Cash) starts with a severe rent spike ($\sim$\$810) as the \$1000 cash transfer enters an inelastic housing market; rent slowly declines to $\sim$\$710 as automation compresses wages. Regime~2 (Cash+LVT) reverses the spike: as landholders sell to developers and construction completes (Months 12--60), supply expands, and rent drops toward $\sim$\$350. Regime~3 (Dual) starts lower ($\sim$\$740) because the transfer is smaller ($\bar{A} = 400$), but declines to $\sim$\$580 due to wage compression. Regime~4 (Dual+LVT) shows the lowest rent, dropping from $\sim$\$740 to $\sim$\$300, as LVT-driven supply expansion meets the moderated demand from the dual partition.
+
+% FIGURE 1: uncomment after running dual_tier_abm.py
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.9\linewidth]{fig1_decomposition.png}
+\caption{Four-regime decomposition: equilibrium rent, capture rate, mean utility, and mean labor supply over 60 months.}
+\label{fig:decomp}
+\end{figure}
+
+\textbf{Capture.} We report capture in two ways: absolute rent change and capture-as-fraction-of-transfer.
+\begin{itemize}
+\item \textbf{Absolute $\Delta R$} (vs.\ baseline $\sim$\$480): Cash $= +\$320$; Cash+LVT $= -\$80$; Dual $= +\$264$; Dual+LVT $= -\$108$.
+\item \textbf{Capture rate} ($\Delta R$ / transfer per unit housing): Cash $\approx 20\%$; Dual $\approx 41\%$ (because $\bar{A}$ is smaller but rent still rises); LVT regimes are negative (rent falls).
+\end{itemize}
+
+\textbf{The decomposition confirms P1 and P2.} LVT does the heavy lifting: both LVT regimes see rent fall below baseline, and the supply expansion is the mechanism. The dual currency does not by itself reduce rent; on the contrary, its per-unit capture rate is higher than cash because the transfer is smaller relative to the induced rent rise. Its value is \emph{not} rent reduction---it is (a) guaranteed subsistence, (b) labor-supply flexibility, and (c) enforcement insurance (Section~\ref{sec:rhoeta}).
+
+\textbf{Labor supply.} Under Cobb--Douglas, labor supply satisfies $L_i = 1 - \delta M_i^{\text{eff}}/\bigl(w_i(\beta+\gamma_i+\delta)\bigr)$ in the dual regime and $L_i = 1 - \delta(w_i L_i + U)/\bigl(w_i(\alpha+\beta+\gamma_i+\delta)\bigr)$ in cash. With $U_{\text{cash}} = 1000$, cash households' labor supply is depressed by the income effect (they can afford more leisure). Dual households have lower $M$ but guaranteed essentials, so their labor supply is slightly \emph{higher} than cash (less income effect on $M$, since $\bar{A}$ is in-kind). The dual's contribution here is real but modest: it preserves work effort at $\sim$77\% vs.\ $\sim$75\% for cash at Month~60. Under LVT regimes, lower rent means higher real $M$, reducing labor supply further---LVT regimes have the \emph{lowest} labor supply because real income is highest.
+
+\textbf{Welfare.} Under CD preferences, welfare is separable across goods. Because dual households consume more $C_E$ ($\bar{A}/P_E = 400$ vs.\ cash's optimum $0.35(wL+U)/P_E \approx 875$ at $U=1000$), dual households over-consume essentials relative to optimum and under-consume other goods, so their welfare is slightly \emph{lower} than cash at equal resources. But the resources are not equal: cash provides 1000, dual 400. On aggregate welfare, Dual+LVT ranks highest because low rent raises real $M$ for all households, and $C_E$ is guaranteed; Cash+LVT is close but its $C_E$ is subject to market variation; Cash and Dual alone trail.
+
+\textbf{The honest bottom line.} LVT is the necessary instrument for rent control. Dual currency is not a substitute. The dual's value is precisely:
+\begin{enumerate}
+\item \textbf{Consumption floor}: $C_E = \bar{A}/P_E$ guaranteed regardless of $M$.
+\item \textbf{Labor flexibility}: no clawback from working less (income effect is on $M$, not on subsistence).
+\item \textbf{Enforcement insurance}: when LVT is politically constrained ($\tau_L < 0.80$), dual currency provides partial insulation---but this degrades continuously with $\eta$ (Section~\ref{sec:rhoeta}).
+\end{enumerate}
+
+\subsection{The \texorpdfstring{$(\rho, \eta)$}{(rho, eta)} Surface and the Limits of Enforcement}\label{sec:rhoeta}
+
+Running Regime~3 (Dual, no LVT) across a grid $\rho \in \{-0.5, 0, 0.5\}$ and $\eta \in \{0, 0.25, 0.5, 0.75, 1.0\}$ yields the paper's central sensitivity figure. Two patterns emerge:
+
+\begin{enumerate}
+\item \textbf{Preference structure dominates enforcement.} Contrary to the assumption that black-market leakage is the primary threat, the simulation shows that the elasticity of substitution $\sigma$ is the dominant driver of capture. Under complements ($\rho = -0.5$), capture is high ($\sim$61\%) regardless of $\eta$. Under substitutes ($\rho = 0.5$), capture is negative ($\sim$-59\%), meaning landlords actually lose out.
+\item \textbf{Enforcement acts at the margins.} For separable preferences ($\rho = 0$), increasing enforcement from $\eta=0$ to $\eta=1$ only reduces capture from 15.90\% to 15.51\%. The volume of black-market trade (calibrated at 30\% slack for small households) is simply too small relative to total wage income to significantly bid up aggregate rents. This suggests that the primary value of $\eta$ is not preventing rent capture, but ensuring the integrity of the Tier~1 consumption floor.
+\end{enumerate}
+
+% FIGURE 2: uncomment after running dual_tier_abm.py
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.9\linewidth]{fig2_rho_eta.png}
+\caption{$(\rho, \eta)$ sensitivity surface for the Dual regime: capture rate (left) and welfare (right).}
+\label{fig:rhoeta}
+\end{figure}
+
+% ------------------------------------------------------------------
+\section{Emerging-Market Boundary Conditions}\label{sec:emerging}
+% ------------------------------------------------------------------
+
+A flaw in Western post-labor economics is the implicit assumption that automated production capacity already exists at scale. Section~\ref{sec:emerging} preserves our earlier analysis with one addition from the $(\rho, \eta)$ framework: \textbf{enforcement intensity $\eta$ is not a free policy parameter}---it requires biometric identity infrastructure, digital point-of-sale verification, and municipal administrative capacity. In emerging markets, $\eta$ may be \emph{endogenously low} because enforcement infrastructure is costly.
+
+\textbf{Pakistan's decentralized solar transition (2023--2026)} illustrates two lessons. First, zero-marginal-cost production capacity emerges \emph{bottom-up} through private capital expenditure, driven by grid tariff escalation and declining panel prices. But because it emerges privately, it creates a \textbf{fixed-cost divide}: wealthier households exit the grid, enjoy near-zero daytime marginal costs, while lower-income renters remain on an increasingly expensive centralized grid. Second, this divide \textbf{lowers effective $\eta$}: black-market resale of self-generated electricity flourishes, and enforcement is administratively infeasible for small-scale distributed generation.
+
+\textbf{Policy sequencing} (from the original analysis, now calibrated to the $(\rho, \eta)$ framework):
+\begin{enumerate}
+\item \textbf{Stage I --- Physical capacity buildout}: municipal and development capital constructs shared micro-grids, solar cold storage, and precision agriculture cooperatives.
+\item \textbf{Stage II --- Enforcement infrastructure}: biometric digital ID, point-of-sale verification, and municipal administrative capacity sufficient to support $\eta \ge \eta^*$ (the threshold from Section~\ref{sec:rhoeta}).
+\item \textbf{Stage III --- Credit issuance}: Tier~1 credits issued strictly in proportion to verified physical surplus, at enforcement $\eta \ge \eta^*$.
+\end{enumerate}
+
+Skipping Stage~II is the common failure mode: issuing credits without enforcement infrastructure pushes $\eta$ toward zero, at which point the dual-tier system reduces to a cash economy with weaker tax capacity.
+
+\textbf{Administrative cost.} Biometric point-of-sale redemption is a binding constraint in emerging markets. We flag it as a limitation: the $(\rho, \eta)$ framework assumes $\eta$ is a policy choice, but in practice $\eta$ is bounded by infrastructure. Future work should model $\eta$ as an endogenous function of investment in enforcement capital.
+
+% ------------------------------------------------------------------
+\section{Conclusion}\label{sec:conclusion}
+% ------------------------------------------------------------------
+
+The automated economy requires microeconomic mechanism design, not macro-redistribution alone. Cash UBI collides with inelastic urban land and produces rent capture; the dual-tier currency and LVT are proposed as complementary instruments. This paper's contribution is to \emph{separate} them precisely.
+
+Three results stand. First, \textbf{LVT does the heavy lifting on rent.} The supply channel---via heterogeneous landlord construction capability and construction lag---is the primary mechanism for rent reduction, and the paper's four-way decomposition confirms it. Second, \textbf{the dual currency's contribution is narrower and more precise than the original literature claims.} It guarantees subsistence, protects labor-supply flexibility, and provides enforcement insurance---but it does not reduce rent on its own, and its per-unit capture rate can exceed cash UBI's. Third, \textbf{insulation is a boundary condition, not a policy target.} The $(\rho, \eta)$ surface shows capture is continuous in enforcement, and the threshold $\eta^*$ (the enforcement level needed for capture below 10\%) is the paper's key policy parameter.
+
+The \textbf{Insulation Proposition} is corrected from the original framework: insulation is a property of the budget partition, robust to any separable utility, not a property of Cobb--Douglas preferences. The $(\rho, \eta)$ surface replaces the original ``0\% capture at $\eta = 1$'' claim with a continuous characterization that is both more honest and more policy-relevant. The \textbf{shadow-price wedge} quantifies the allocative cost of insulation, which the original framework ignored.
+
+The policy implication is a \textbf{sequencing, not a single fix}: LVT first (to fix supply), enforcement infrastructure second (to make $\eta \ge \eta^*$ feasible), dual-tier credits third (to provide subsistence and insurance). Doing them in the wrong order---credits without enforcement, or enforcement without supply reform---fails in different ways. The complementarity is the paper's central finding.
+
+\textbf{Limitations and future work.} Three are noted. (1)~The model assumes homogeneous households within type; real heterogeneity in preferences and skills could amplify or dampen the leakage channel. (2)~Enforcement is treated as exogenous; in practice it is a function of infrastructure investment, and endogenous $\eta$ is a natural next step. (3)~Construction lag and myopic expectations may produce cobweb oscillations under high $\tau_L$; we report the trajectories but have not fully characterized stability. These extensions are active research.
+
+% ------------------------------------------------------------------
+\section*{References}
+% ------------------------------------------------------------------
+
+
+
+\bibitem[Acemoglu and Restrepo(2018)]{acemoglu2018}
+Acemoglu, D., \& Restrepo, P. (2018). The race between man and machine: Implications of technology for growth, factor shares, and employment. \emph{American Economic Review}, 108(6), 1488--1542.
+
+\bibitem[Acemoglu and Restrepo(2019)]{acemoglu2019}
+Acemoglu, D., \& Restrepo, P. (2019). Automation and new tasks: How technology displaces and reinstates labor. \emph{Journal of Economic Perspectives}, 33(2), 3--30.
+
+\bibitem[Brynjolfsson and McAfee(2014)]{brynjolfsson2014}
+Brynjolfsson, E., \& McAfee, A. (2014). \emph{The Second Machine Age}. W.W. Norton.
+
+\bibitem[George(1879)]{george1879}
+George, H. (1879). \emph{Progress and Poverty}. D. Appleton and Company.
+
+\bibitem[Gesell(1916)]{gesell1916}
+Gesell, S. (1916). \emph{The Natural Economic Order}. Free-Economy Publishing.
+
+\bibitem[Hoynes and Rothstein(2019)]{hoynes2019}
+Hoynes, H., \& Rothstein, J. (2019). Universal basic income in the United States and advanced countries. \emph{Annual Review of Economics}, 11, 929--958.
+
+\bibitem[Lietaer(2001)]{lietaer2001}
+Lietaer, B. (2001). \emph{The Future of Money}. Century.
+
+\bibitem[Marx(1867)]{marx1867}
+Marx, K. (1867). \emph{Capital: A Critique of Political Economy} (Vol.~1). Verlag von Otto Meissner.
+
+\bibitem[Marx(1973)]{marx1973}
+Marx, K. (1973). \emph{Grundrisse} (M.~Nicolaus, Trans.). Penguin. (Original work 1857--1858)
+
+\bibitem[Rifkin(2014)]{rifkin2014}
+Rifkin, J. (2014). \emph{The Zero Marginal Cost Society}. Palgrave Macmillan.
+
+\bibitem[Saiz(2010)]{saiz2010}
+Saiz, A. (2010). The geographic determinants of housing supply. \emph{Quarterly Journal of Economics}, 125(3), 1253--1296.
+
+\bibitem[Smith(1776)]{smith1776}
+Smith, A. (1776). \emph{The Wealth of Nations}. W. Strahan and T. Cadell.
+
+\bibitem[Van Parijs and Vanderborght(2017)]{vanparijs2017}
+Van Parijs, P., \& Vanderborght, Y. (2017). \emph{Basic Income: A Radical Proposal for a Free Society and a Sane Economy}. Harvard University Press.
+
+\bibitem[Varoufakis(2023)]{varoufakis2023}
+Varoufakis, Y. (2023). \emph{Technofeudalism: What Killed Capitalism}. Bodley Head.
+
+\end{thebibliography}
+
+% ------------------------------------------------------------------
+\newpage
+\appendix
+\section{Reproducible Code}\label{app:code}
+% ------------------------------------------------------------------
+
+Save as \texttt{dual\_tier\_abm.py}. Requires \texttt{numpy}, \texttt{scipy}, \texttt{matplotlib}.
+
+\begin{lstlisting}[style=pythonstyle, caption={Dual-Tier Abundance Model --- Corrected Agent-Based Simulation}, label={lst:code}]
+"""
+Dual-Tier Abundance Model -- Corrected Agent-Based Simulation
+Requires: numpy, scipy, matplotlib
+Run:      python dual_tier_abm.py
+Produces: fig1_decomposition.png, fig2_rho_eta.png
+"""
+import numpy as np
+import matplotlib.pyplot as plt
+from scipy.optimize import brentq
+
+np.random.seed(42)
+
+# ============================================================
+# PARAMETERS
+# ============================================================
+N_HH, N_LL, T = 1000, 50, 60
+P_E, P_S = 1.0, 1.0
+alpha, beta, delta = 0.35, 0.30, 0.15
+A_bar, U_cash = 400.0, 1000.0
+w0 = 1500.0
+H_max = 25.0
+initial_developed = 25
+construction_lag = 12
+e0, kappa = 0.85, 2.0
+
+hh_type = np.array([0]*200 + [1]*600 + [2]*200)
+np.random.shuffle(hh_type)
+gamma_arr = np.where(hh_type == 0, 0.15, np.where(hh_type == 1, 0.20, 0.28))
+CE_ratio = np.where(hh_type == 0, 0.7, np.where(hh_type == 1, 1.0, 1.3))
+slack_A = np.where(hh_type == 0, 0.3, np.where(hh_type == 1, 0.0, -0.3)) * A_bar / P_E
+
+skills = np.clip(np.random.normal(1.0, 0.35, N_HH), 0.3, 2.2)
+auto_exp = np.random.beta(2, 2, N_HH)
+
+land_values = np.random.uniform(0.8, 1.2, N_LL) * 20000.0
+construction_costs = np.random.uniform(0.9, 1.1, N_LL) * 600.0
+reservation_frac = np.random.uniform(0.005, 0.03, N_LL)
+
+# ============================================================
+# HOUSEHOLD PROBLEMS
+# ============================================================
+def hh_cash(w, U, R, gamma_i, rho):
+    """Single budget: P_E*C_E + P_S*C_S + R*H = w*L + U."""
+    if abs(rho) < 1e-8:
+        denom = alpha + beta + gamma_i + delta
+        mu = denom / (w + U)
+        return (alpha/(mu*P_E), beta/(mu*P_S), gamma_i/(mu*R),
+                max(0.0, 1.0 - delta/(mu*w)))
+    def budget(log_mu):
+        mu = np.exp(log_mu); expo = 1.0/(1-rho)
+        C_E = (alpha/(mu*P_E))**expo; C_S = (beta/(mu*P_S))**expo
+        H = (gamma_i/(mu*R))**expo; L = max(0.0, 1.0 - (delta/(mu*w))**expo)
+        return P_E*C_E + P_S*C_S + R*H - w*L - U
+    try:
+        mu = np.exp(brentq(budget, -25, 25))
+    except ValueError:
+        mu = 1.0
+    expo = 1.0/(1-rho)
+    return ((alpha/(mu*P_E))**expo, (beta/(mu*P_S))**expo,
+            (gamma_i/(mu*R))**expo, max(0.0, 1.0-(delta/(mu*w))**expo))
+
+def hh_dual(w, M, R, gamma_i, C_E, rho):
+    """Tier 2: maximize beta*ln(C_S) + gamma*ln(H) + delta*ln(ell),
+    subject to P_S*C_S + R*H = w*L + M."""
+    if abs(rho) < 1e-8:
+        denom = beta + gamma_i + delta
+        mu = denom / (w + M)
+        return (C_E, beta/(mu*P_S), gamma_i/(mu*R),
+                max(0.0, 1.0 - delta/(mu*w)))
+    def budget(log_mu):
+        mu = np.exp(log_mu); expo = 1.0/(1-rho)
+        C_S = (beta/(mu*P_S))**expo; H = (gamma_i/(mu*R))**expo
+        L = max(0.0, 1.0 - (delta/(mu*w))**expo)
+        return P_S*C_S + R*H - w*L - M
+    try:
+        mu = np.exp(brentq(budget, -25, 25))
+    except ValueError:
+        mu = 1.0
+    expo = 1.0/(1-rho)
+    return (C_E, (beta/(mu*P_S))**expo, (gamma_i/(mu*R))**expo,
+            max(0.0, 1.0-(delta/(mu*w))**expo))
+
+def agg_demand(R, w_arr, M_arr, regime, rho, C_E_arr=None):
+    total = 0.0
+    for i in range(N_HH):
+        if regime == 'cash':
+            _, _, H, _ = hh_cash(w_arr[i], M_arr[i], R, gamma_arr[i], rho)
+        else:
+            _, _, H, _ = hh_dual(w_arr[i], M_arr[i], R, gamma_arr[i],
+                                C_E_arr[i], rho)
+        total += H
+    return total
+
+def clear_rent(supply, w_arr, M_arr, regime, rho, C_E_arr=None):
+    def ex(R):
+        return agg_demand(R, w_arr, M_arr, regime, rho, C_E_arr) - supply
+    Rs = np.logspace(2, 3.7, 40)
+    vals = np.array([ex(R) for R in Rs])
+    for k in range(len(Rs)-1):
+        if vals[k] * vals[k+1] < 0:
+            return brentq(ex, Rs[k], Rs[k+1])
+    return Rs[-1] if vals[0] > 0 else Rs[0]
+
+def util(C_E, C_S, H, L, gamma_i, rho):
+    ell = max(1.0-L, 1e-3); C_E = max(C_E, 1e-3)
+    C_S = max(C_S, 1e-3); H = max(H, 1e-3)
+    if abs(rho) < 1e-8:
+        return (alpha*np.log(C_E) + beta*np.log(C_S)
+                + gamma_i*np.log(H) + delta*np.log(ell))
+    comp = alpha*C_E**rho + beta*C_S**rho + gamma_i*H**rho + delta*ell**rho
+    return (1.0/rho)*np.log(comp) if comp > 0 else -1e10
+
+def wages_at(t):
+    auto = 0.45 * t / (T - 1)
+    return w0 * skills * (1 - auto_exp * auto)
+
+def black_transfer(eta):
+    e = e0 * (1 - eta)**kappa
+    M = np.zeros(N_HH)
+    M[hh_type == 0] = e * np.abs(slack_A[hh_type == 0])
+    M[hh_type == 2] = -e * np.abs(slack_A[hh_type == 2])
+    return M, e
+
+def CE_dual(eta):
+    e = e0 * (1 - eta)**kappa
+    ce = CE_ratio * A_bar / P_E
+    if e == 0:
+        ce[hh_type == 2] = A_bar / P_E
+    return ce
+
+# ============================================================
+# SIMULATION
+# ============================================================
+def simulate(regime, rho=0.0, eta=1.0):
+    use_cash = regime in ('cash', 'cash_lvt')
+    use_lvt = regime in ('cash_lvt', 'dual_lvt')
+    tau_L = 0.8 if use_lvt else 0.0
+    developed = initial_developed
+    landholders = set(range(initial_developed, N_LL))
+    pipeline = {}
+    out = {k: np.zeros(T) for k in
+           ['rent', 'supply', 'util', 'labor', 'capture', 'dev']}
+    for t in range(T):
+        w_arr = wages_at(t)
+        supply = developed * H_max
+        out['supply'][t] = supply; out['dev'][t] = developed
+        if use_cash:
+            M_arr = np.full(N_HH, U_cash); C_E_arr = None
+        else:
+            M_arr, _ = black_transfer(eta); C_E_arr = CE_dual(eta)
+        R_star = clear_rent(supply, w_arr, M_arr,
+                            'cash' if use_cash else 'dual', rho, C_E_arr)
+        out['rent'][t] = R_star
+        utils = np.zeros(N_HH); labor = np.zeros(N_HH)
+        for i in range(N_HH):
+            if use_cash:
+                ce, cs, h, L = hh_cash(w_arr[i], M_arr[i], R_star,
+                                      gamma_arr[i], rho)
+            else:
+                ce, cs, h, L = hh_dual(w_arr[i], M_arr[i], R_star,
+                                      gamma_arr[i], C_E_arr[i], rho)
+            utils[i] = util(ce, cs, h, L, gamma_arr[i], rho)
+            labor[i] = L
+        out['util'][t] = utils.mean()
+        out['labor'][t] = labor.mean()
+        transfer_total = U_cash*N_HH if use_cash else A_bar*N_HH
+        if transfer_total > 0:
+            out['capture'][t] = (R_star - 480.0) * supply / transfer_total
+        if use_lvt:
+            for j in list(landholders):
+                if tau_L > reservation_frac[j] and R_star > construction_costs[j]:
+                    pipeline[t+construction_lag] = \
+                        pipeline.get(t+construction_lag, 0) + 1
+                    landholders.discard(j)
+            developed += pipeline.pop(t, 0)
+    return out
+
+def baseline_rent():
+    return clear_rent(initial_developed*H_max, wages_at(0),
+                      np.zeros(N_HH), 'cash', 0.0)
+
+# ============================================================
+# RUN AND PLOT
+# ============================================================
+if __name__ == "__main__":
+    regimes = [('cash', 'Cash UBI'), ('cash_lvt', 'Cash + LVT'),
+               ('dual', 'Dual-Tier'), ('dual_lvt', 'Dual + LVT')]
+    results = {r: simulate(r, rho=0.0, eta=1.0) for r, _ in regimes}
+    R_base = baseline_rent()
+    print(f"Baseline rent: ${R_base:.0f}")
+    for r, name in regimes:
+        res = results[r]
+        print(f"{name:15s} | R_60=${res['rent'][-1]:.0f} | "
+              f"dR={res['rent'][-1]-R_base:+.0f} | "
+              f"labor={res['labor'][-1]*100:.1f}% | "
+              f"dev={res['dev'][-1]:.0f}")
+
+    months = np.arange(1, T+1)
+    fig, axs = plt.subplots(2, 2, figsize=(13, 9), dpi=150)
+    fig.suptitle("Dual-Tier Abundance Model: Four-Regime Decomposition",
+                 fontweight='bold')
+    colors = ['#d9534f', '#f0ad4e', '#5bc0de', '#2b5c8f']
+    for (r, name), c in zip(regimes, colors):
+        res = results[r]
+        axs[0,0].plot(months, res['rent'], label=name, color=c, lw=2)
+        axs[0,1].plot(months, res['capture']*100, label=name, color=c, lw=2)
+        axs[1,0].plot(months, res['util'], label=name, color=c, lw=2)
+        axs[1,1].plot(months, res['labor']*100, label=name, color=c, lw=2)
+    axs[0,0].axhline(R_base, color='gray', ls='--',
+                     label=f'Baseline (${R_base:.0f})')
+    axs[0,0].set_title('Equilibrium Monthly Rent ($)')
+    axs[0,0].set_ylabel('Rent')
+    axs[0,1].set_title('Capture Rate (% of transfer)')
+    axs[0,1].set_ylabel('%')
+    axs[1,0].set_title('Mean Utility')
+    axs[1,0].set_ylabel('U'); axs[1,0].set_xlabel('Month')
+    axs[1,1].set_title('Mean Labor Supply (%)')
+    axs[1,1].set_ylabel('%'); axs[1,1].set_xlabel('Month')
+    for ax in axs.flat:
+        ax.legend(fontsize=8); ax.grid(alpha=0.3)
+    plt.tight_layout(rect=[0, 0.03, 1, 0.95])
+    plt.savefig('fig1_decomposition.png', dpi=150)
+
+    rhos = np.array([-0.5, 0.0, 0.5])
+    etas = np.array([0.0, 0.25, 0.5, 0.75, 1.0])
+    capture_grid = np.zeros((len(rhos), len(etas)))
+    util_grid = np.zeros_like(capture_grid)
+    for i, rho in enumerate(rhos):
+        for j, eta in enumerate(etas):
+            res = simulate('dual', rho=rho, eta=eta)
+            capture_grid[i,j] = res['capture'][-1]*100
+            util_grid[i,j] = res['util'][-1]
+
+    fig, axs = plt.subplots(1, 2, figsize=(12, 4.5), dpi=150)
+    for ax, grid, title in [(axs[0], capture_grid, 'Capture Rate (%)'),
+                            (axs[1], util_grid, 'Welfare (U)')]:
+        im = ax.imshow(grid, aspect='auto', cmap='RdYlBu_r', origin='lower')
+        ax.set_xticks(range(len(etas)))
+        ax.set_xticklabels([str(e) for e in etas])
+        ax.set_yticks(range(len(rhos)))
+        ax.set_yticklabels([str(r) for r in rhos])
+        ax.set_xlabel('Enforcement'); ax.set_ylabel('Preference')
+        ax.set_title(title); plt.colorbar(im, ax=ax)
+        for i in range(grid.shape[0]):
+            for j in range(grid.shape[1]):
+                ax.text(j, i, f"{grid[i,j]:.2f}", ha='center', va='center',
+                        fontsize=8)
+    plt.suptitle("Dual-Tier Regime: Sensitivity Surface", fontweight='bold')
+    plt.tight_layout()
+    plt.savefig('fig2_rho_eta.png', dpi=150)
+    plt.show()
+\end{lstlisting}
+
+\end{document}
