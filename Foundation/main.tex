@@ -166,7 +166,8 @@ subject to the two-tier budget constraints:
 P^E C_i^E &\;\le\; \bar{A}, \label{eq:bc1}\\
 P^S C_i^S \;+\; R_i H_i &\;\le\; w_i L_i \;+\; M_i. \label{eq:bc2}
 \end{align}
-Housing weight $\gamma_i$ varies across household types (small, medium, large) to capture family-size heterogeneity. Define the Tier~2 budget as $M_i^{\text{eff}} = w_i L_i + M_i$.
+Housing weight $\gamma_i$ varies across household types (small, medium, large) to capture family-size heterogeneity. Define the Tier~2 budget as $M_i^{\text{eff}} = w_i L_i + M_i$. For mathematical tractability and to isolate the rent-capture mechanism in private urban real estate, the model assumes that all housing $H_i$ is allocated via the Tier~2 market; while a broader post-labor institutional architecture may guarantee a standardized, robot-constructed baseline shelter floor ($H_{\text{base}}$) within Tier~1, explicitly modeling non-market shelter allocation is deferred to future work to preserve the separability of the Tier~2 housing constraint.
+
 
 \begin{proposition}[Insulation]\label{prop:insulation}
 Under separable preferences over $\{C^E, C^S, H, \ell\}$ and perfect enforcement ($\eta = 1$, so no black-market conversion of $A$ to $M$), the Tier~2 allocation $(C_i^{S*}, H_i^*, L_i^*)$---and therefore equilibrium rent $R^*$---is independent of $\bar{A}$.
@@ -284,6 +285,8 @@ All four regimes use the \textbf{same utility function} and \textbf{same wealth 
 
 \subsection{Calibration}
 
+The parameters in Table~\ref{tab:calibration} are illustrative and chosen for mathematical tractability, not calibrated to empirical data. The model's conclusions are robust to monotonic changes in these values; they are intended to demonstrate the structural incidence of the mechanisms, not to forecast exact dollar amounts.
+
 \begin{table}[h]
 \centering
 \small
@@ -368,7 +371,7 @@ Running the four regimes with baseline calibration yields the following structur
 Running Regime~3 (Dual, no LVT) across a grid $\rho \in \{-0.5, 0, 0.5\}$ and $\eta \in \{0, 0.25, 0.5, 0.75, 1.0\}$ yields the paper's central sensitivity figure. Two patterns emerge:
 
 \begin{enumerate}
-\item \textbf{Preference structure dominates enforcement.} Contrary to the assumption that black-market leakage is the primary threat, the simulation shows that the elasticity of substitution $\sigma$ is the dominant driver of capture. Under complements ($\rho = -0.5$), capture is high ($\sim$61\%) regardless of $\eta$. Under substitutes ($\rho = 0.5$), capture is negative ($\sim$-59\%), meaning landlords actually lose out.
+\item \textbf{Preference structure dominates enforcement.} Contrary to the assumption that black-market leakage is the primary threat, the simulation shows that the elasticity of substitution $\sigma$ is the dominant driver of capture. Under complements ($\rho = -0.5$), capture is high ($\sim$61\%) regardless of $\eta$. Under substitutes ($\rho = 0.5$), capture is negative ($\sim$-59\%), meaning landlords actually lose out. The mechanism is one of scale: black-market leakage only redistributes a fraction of Tier~1 credits, which is too small to move aggregate rents. However, the elasticity of substitution ($\rho$) shifts the \emph{entire} demand curve for housing. Under complements ($\rho < 0$), essential consumption makes housing more valuable, driving up willingness-to-pay across the entire market.
 \item \textbf{Enforcement acts at the margins.} For separable preferences ($\rho = 0$), increasing enforcement from $\eta=0$ to $\eta=1$ only reduces capture from 15.90\% to 15.51\%. The volume of black-market trade (calibrated at 30\% slack for small households) is simply too small relative to total wage income to significantly bid up aggregate rents. This suggests that the primary value of $\eta$ is not preventing rent capture, but ensuring the integrity of the Tier~1 consumption floor.
 \end{enumerate}
 
@@ -386,7 +389,7 @@ Running Regime~3 (Dual, no LVT) across a grid $\rho \in \{-0.5, 0, 0.5\}$ and $\
 
 A flaw in Western post-labor economics is the implicit assumption that automated production capacity already exists at scale. Section~\ref{sec:emerging} preserves our earlier analysis with one addition from the $(\rho, \eta)$ framework: \textbf{enforcement intensity $\eta$ is not a free policy parameter}---it requires biometric identity infrastructure, digital point-of-sale verification, and municipal administrative capacity. In emerging markets, $\eta$ may be \emph{endogenously low} because enforcement infrastructure is costly.
 
-\textbf{Pakistan's decentralized solar transition (2023--2026)} illustrates two lessons. First, zero-marginal-cost production capacity emerges \emph{bottom-up} through private capital expenditure, driven by grid tariff escalation and declining panel prices. But because it emerges privately, it creates a \textbf{fixed-cost divide}: wealthier households exit the grid, enjoy near-zero daytime marginal costs, while lower-income renters remain on an increasingly expensive centralized grid. Second, this divide \textbf{lowers effective $\eta$}: black-market resale of self-generated electricity flourishes, and enforcement is administratively infeasible for small-scale distributed generation.
+\textbf{The case of Pakistan's decentralized solar transition} provides an illustrative lens. While precise capacity figures remain contested, qualitative evidence from 2023--2026 suggests a rapid bottom-up adoption of photovoltaic panels driven by grid tariff escalation and declining panel prices. First, zero-marginal-cost production capacity emerges \emph{bottom-up} through private capital expenditure. But because it emerges privately, it creates a \textbf{fixed-cost divide}: wealthier households exit the grid, enjoy near-zero daytime marginal costs, while lower-income renters remain on an increasingly expensive centralized grid. Second, this divide \textbf{lowers effective $\eta$}: black-market resale of self-generated electricity flourishes, and enforcement is administratively infeasible for small-scale distributed generation.
 
 \textbf{Policy sequencing} (from the original analysis, now calibrated to the $(\rho, \eta)$ framework):
 \begin{enumerate}
@@ -411,7 +414,7 @@ The \textbf{Insulation Proposition} is corrected from the original framework: in
 
 The policy implication is a \textbf{sequencing, not a single fix}: LVT first (to fix supply), enforcement infrastructure second (to make $\eta \ge \eta^*$ feasible), dual-tier credits third (to provide subsistence and insurance). Doing them in the wrong order---credits without enforcement, or enforcement without supply reform---fails in different ways. The complementarity is the paper's central finding.
 
-\textbf{Limitations and future work.} Three are noted. (1)~The model assumes homogeneous households within type; real heterogeneity in preferences and skills could amplify or dampen the leakage channel. (2)~Enforcement is treated as exogenous; in practice it is a function of infrastructure investment, and endogenous $\eta$ is a natural next step. (3)~Construction lag and myopic expectations may produce cobweb oscillations under high $\tau_L$; we report the trajectories but have not fully characterized stability. These extensions are active research.
+\textbf{Limitations and future work.} Four are noted. (1)~The model assumes homogeneous households within type; real heterogeneity in preferences and skills could amplify or dampen the leakage channel. (2)~Enforcement is treated as exogenous; in practice it is a function of infrastructure investment, and endogenous $\eta$ is a natural next step. (3)~Construction lag and myopic expectations may produce cobweb oscillations under high $\tau_L$; we report the trajectories but have not fully characterized stability. (4)~Most critically, the paper assumes a benevolent social planner capable of implementing LVT. In reality, the political economy of land taxation is the primary barrier to adoption. The transition costs---particularly the impact on leveraged real estate assets and banking sector collateral---represent the critical frontier for future research and will be the subject of the subsequent paper in this series. These extensions are active research.
 
 % ------------------------------------------------------------------
 \section*{References}
