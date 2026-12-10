@@ -64,17 +64,27 @@ def run_transition(allow_lobbying=False):
             exemption_active[year] = 1
 
         # --- TAX CALCULATION (On Ground Rent, not Selling Price) ---
+                # --- TAX CALCULATION (On Ground Rent, not Selling Price) ---
         tax_base = 0
         for i in range(N_VOTERS):
             if voter_types[i] == 3: # Landlord
                 tax_base += ground_rents[i]
             elif voter_types[i] == 2: # Homeowner
                 if exemption_active[year] == 0:
+                    # Exemption stripped by lobbying
                     tax_base += ground_rents[i]
                 else:
-                    # Capped Homestead Exemption
-                    if land_values[i] > median_home_value:
-                        tax_base += (ground_rents[i] - (median_home_value * 0.05))
+                    # Combined Household Deferral (Primary + Secondary Plot)
+                    # Tax is only applied to total land value above 3x the median
+                    threshold = median_home_value * 3.0
+
+                    if land_values[i] > threshold:
+                        excess_land_value = land_values[i] - threshold
+                        # Convert excess land value to ground rent equivalent (5%)
+                        tax_base += (excess_land_value * 0.05)
+                    else:
+                        # Fully deferred (Below threshold)
+                        tax_base += 0
 
         lvt_revenue = tax_base * current_lvt
 
