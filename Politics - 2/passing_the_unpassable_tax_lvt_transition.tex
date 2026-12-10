@@ -27,7 +27,6 @@
   pdfauthor={Amaar Ali},
 }
 
-% Code listing style for Python
 \definecolor{codebg}{gray}{0.97}
 \definecolor{codecomment}{rgb}{0.20,0.45,0.20}
 \definecolor{codestring}{rgb}{0.65,0.15,0.15}
@@ -72,10 +71,9 @@ in Post-Labor Transitions}
 \begin{document}
 \maketitle
 
-% ------------------------------------------------------------------
 \begin{abstract}
 \noindent
-Prior work on post-labor mechanism design (Ali, 2026) demonstrates that pairing a municipal Land Value Tax (LVT) with a Dual-Tier Currency prevents landlord rent capture under automated abundance. However, that framework assumes a benevolent social planner capable of enacting an 80\% LVT---an assumption contradicted by 147 years of Georgist political failure. This paper addresses the political economy and transition problem by developing a three-part institutional architecture. First, using a Median-Voter game-theoretic model, we show that combining a Capped Homestead Exemption with a Graduated Phase-In and earmarked Tier~1 utility dividends flips the median voter from opposing LVT to supporting it, breaking the landowner veto. Second, we model the 36-month ``Valley of Transition,'' demonstrating how LVT-Backed Transition Bonds stabilize banking-sector mortgage collateral as land values capitalize downward, while merchant-locked automation levies prevent mass unemployment distress. Third, we model a pricing Prisoner's Dilemma among private utilities facing zero-marginal-cost robotics competition, showing how LVT revenue can acquire distressed, zero-margin utilities and transition them into Municipal Cooperatives. A stylized numerical simulation illustrates the structural logic of these mechanisms, confirming that a politically viable, incremental path toward automated abundance is mathematically coherent.
+Prior work on post-labor mechanism design (Ali, 2026) demonstrates that pairing a municipal Land Value Tax (LVT) with a Dual-Tier Currency prevents landlord rent capture under automated abundance. However, that framework assumes a benevolent social planner capable of enacting an 80\% LVT---an assumption contradicted by 147 years of Georgist political failure. This paper addresses the political economy and transition problem by developing a three-part institutional architecture. First, using a Median-Voter game-theoretic model, we show that combining a Capped Homestead Exemption with a Graduated Phase-In, a Secondary Plot Deferral, and earmarked Tier~1 utility dividends flips the median voter from opposing LVT to supporting it, breaking the landowner veto. Second, we model the 36-month ``Valley of Transition,'' demonstrating how LVT-Backed Transition Bonds stabilize banking-sector mortgage collateral as land values capitalize downward, while merchant-locked automation levies prevent mass unemployment distress. Third, we model a pricing Prisoner's Dilemma among private utilities facing zero-marginal-cost robotics competition, showing how LVT revenue can acquire distressed, zero-margin utilities and transition them into Municipal Cooperatives. A stylized numerical simulation illustrates the structural logic of these mechanisms, confirming that a politically viable, incremental path toward automated abundance is mathematically coherent.
 \end{abstract}
 
 % ------------------------------------------------------------------
@@ -90,7 +88,7 @@ Niccol\`o Machiavelli diagnosed this exact barrier in \textit{The Prince} (1513)
 
 This paper takes Machiavelli's realism as its design constraint. Rather than assuming political revolution, we engineer a coalition and transition mechanism that makes reform materially profitable for the voting majority while remaining financially survivable for incumbent asset holders and banks. We formalize these mechanisms under the umbrella of \textbf{Effectual Abundance Theory (EAT)}, a framework that uses cybernetic feedback loops to align self-interested human behavior with collective stability.
 
-The remainder of the paper is organized as follows. \textbf{Section 2} develops a Median-Voter game-theoretic model, formalizing the conditions under which a Capped Homestead Exemption and a Graduated Phase-In flip the voting majority. \textbf{Section 3} models the 36-month ``Valley of Transition,'' introducing LVT-Backed Transition Bonds to stabilize banking-sector collateral and merchant-locked automation levies to smooth employment shocks. \textbf{Section 4} models the Cooperative Buyout mechanism, demonstrating how LVT revenue can acquire distressed, zero-margin private utilities. \textbf{Section 5} presents a stylized numerical simulation of these mechanisms in Python, and \textbf{Section 6} concludes with a phased policy roadmap for municipal adoption.
+The remainder of the paper is organized as follows. \textbf{Section 2} develops a Median-Voter game-theoretic model, formalizing the conditions under which a Capped Homestead Exemption, a Secondary Plot Deferral, and a Graduated Phase-In flip the voting majority. \textbf{Section 3} models the 36-month ``Valley of Transition,'' introducing LVT-Backed Transition Bonds to stabilize banking-sector collateral and merchant-locked automation levies to smooth employment shocks. \textbf{Section 4} models the Cooperative Buyout mechanism, demonstrating how LVT revenue can acquire distressed, zero-margin private utilities. \textbf{Section 5} presents a stylized numerical simulation of these mechanisms in Python, and \textbf{Section 6} concludes with a phased policy roadmap for municipal adoption.
 
 % ------------------------------------------------------------------
 \section{The Median-Voter LVT Coalition Model}
@@ -105,7 +103,7 @@ Let $i \in \{R, H, L\}$ denote the three voter types, with population shares $\p
     \item $D \ge 0$: A universal per-capita dividend funded by LVT revenue.
 \end{itemize}
 
-Crucially, the LVT is levied on the annualized ground rent (\(r_k\)), not the speculative selling price of land. As the LVT capitalizes into the selling price, the price may crash toward zero, but the underlying economic rent of the location remains stable. Total LVT revenue is \(R(t) = t \sum_k r_k\).
+Crucially, the LVT is levied on the annualized ground rent (\(r_k\)), not the speculative selling price of land. As the LVT capitalizes into the selling price, the price may crash toward zero, but the underlying economic rent of the location remains stable. Total LVT revenue is \(R(t) = t \sum_k r_k\). 
 
 Because the municipality cannot spend the same dollar twice, the revenue is governed by an explicit budget constraint: \(\phi_D + \phi_B + \phi_C = 1\), where \(\phi_D\) funds the Universal Dividend, \(\phi_B\) services Transition Bonds, and \(\phi_C\) funds the Strategic Infrastructure Fund. During Years 1--10, \(\phi_B = 0.40\), \(\phi_C = 0.30\), and \(\phi_D = 0.30\). Once the bonds mature in Year 15, \(\phi_B \to 0\) and \(\phi_D\) rises to 0.70.
 
@@ -117,7 +115,9 @@ Because the municipality cannot spend the same dollar twice, the revenue is gove
 \end{equation}
 where $\Delta m$ is the reduction in market rent due to LVT-induced supply expansion. Since $D > 0$ and $\Delta m > 0$, \textbf{renters unambiguously support the LVT}, regardless of the rate.
 
-\textbf{Homeowners} ($H$): The policy includes a \textbf{Capped Homestead Exemption}, exempting land value up to the median residential lot value (\(V_{\text{med}}\)). For existing owner-occupants, an \textbf{Equity-Deferral Rule} allows them to defer any residual LVT liability on values \emph{above} \(V_{\text{med}}\) until the property is sold or transferred. Because ordinary homeowners are protected, and wealthier homeowners can defer the tax, their liquid income is secure. Combined with the Universal Dividend (\(D > 0\)), \textbf{middle-class homeowners support the LVT}.
+\textbf{Homeowners} ($H$): The policy includes a \textbf{Capped Homestead Exemption}, exempting land value up to the median residential lot value (\(V_{\text{med}}\)). For existing owner-occupants, an \textbf{Equity-Deferral Rule} allows them to defer any residual LVT liability on values \emph{above} \(V_{\text{med}}\) until the property is sold or transferred. Because ordinary homeowners are protected, and owners of high-value land parcels (where the unimproved location value exceeds \(V_{\text{med}}\)) can defer the tax, their liquid income is secure. Combined with the Universal Dividend (\(D > 0\)), \textbf{middle-class homeowners support the LVT}.
+
+To prevent political backlash from middle-class families holding a single secondary plot for retirement or inheritance, the policy includes a \textbf{Combined Household Deferral}. For any resident household, the LVT liability on their total land holdings (Primary Residence + one Secondary Plot) is deferred as long as the combined unimproved land value does not exceed $3 \times V_{\text{med}}$. The tax is only levied on the value exceeding this threshold. This neutralizes the middle-class vote against the policy, while ensuring that large-scale empty-plot investors and commercial landlords (who own portfolios far exceeding this limit) still face the full LVT burden.
 
 \textbf{Landlords} ($L$): Landlords hold multiple properties and large tracts of unimproved land. They do not qualify for the Primary-Residence Exemption. Their net benefit is:
 \begin{equation}
@@ -127,39 +127,37 @@ where $r_L \gg r_H$. Because $t r_L \gg D$, \textbf{landlords unambiguously oppo
 
 Crucially, the model assumes the policy vector $\Theta = \{t, E, D\}$ is enacted as a unified package. In reality, landlords will lobby to strip the exemption ($E$) and dividend ($D$) while keeping the tax ($t$). The stability of the EAT coalition therefore depends on constitutional entrenchment---binding the exemption and dividend together with the tax through a public referendum, preventing legislative unbundling.
 
-In the simulation, voters evaluate the policy at
-t
-=
-0
- assuming the constitutional lock holds. If voters anticipated that the exemption could be stripped by a simple majority, the homeowner coalition would collapse. This is why the policy must be passed as a constitutional referendum, requiring a supermajority to alter the exemption clause.
-
 \subsection{The Winning Coalition}
 
-The median voter theorem dictates that a policy passes if it benefits the median voter. Since $\pi_R + \pi_H = 0.85$, Renters and Homeowners constitute an overwhelming 85\% majority.
+The median voter theorem dictates that a policy passes if it benefits the median voter. Since $\pi_R + \pi_H = 0.85$, Renters and Homeowners constitute an overwhelming 85\% majority. 
 
-The structural advantage of the policy vector \(\Theta = \{t, 1, D\}\) is that it perfectly bifurcates the electorate. To prevent the dividend from re-introducing the rent-capture problem solved in Paper I, the dividend \(D\) is distributed as \textbf{Tier 1 Abundance Credits or housing vouchers}, not fungible cash. By pairing the LVT with a Capped Homestead Exemption, it neutralizes the middle-class homeowner vote. By pairing it with a Tier 1 Dividend, it gives both renters and homeowners a direct survival incentive to vote yes.
+The structural advantage of the policy vector \(\Theta = \{t, 1, D\}\) is that it perfectly bifurcates the electorate. To prevent the dividend from re-introducing the rent-capture problem solved in Paper I, the dividend \(D\) is distributed as \textbf{Tier 1 Abundance Credits or housing vouchers}, not fungible cash. By pairing the LVT with a Capped Homestead Exemption and Secondary Plot Deferral, it neutralizes the middle-class homeowner vote. By pairing it with a Tier 1 Dividend, it gives both renters and homeowners a direct survival incentive to vote yes.
 
 \subsection{The Upzoning Deregulatory Complement}
 
-A tax on land value only succeeds in expanding housing supply if developers are legally permitted to build. If a municipality enacts an 80\% LVT but retains strict single-family zoning, it creates a structural bottleneck. By fundamental microeconomic theory, a tax on unimproved land cannot be passed on to renters as higher rent (because land supply is fixed and rents are already at the market maximum). Instead, the tax capitalizes into lower land prices. However, strict zoning prevents the LVT from triggering new apartment construction, meaning the supply-expansion channel (\(\Delta m\)) is blocked. Renters still receive the Tier~1 dividend \(D\), but they are denied the promised long-term rent reductions.
+A tax on land value only succeeds in expanding housing supply if developers are legally permitted to build. If a municipality enacts an 80\% LVT but retains strict single-family zoning, it creates a structural bottleneck. By fundamental microeconomic theory, a tax on unimproved land cannot be passed on to renters as higher rent (because land supply is fixed and rents are already at the market maximum). Instead, the tax capitalizes into lower land prices. However, strict zoning prevents the LVT from triggering new apartment construction, meaning the supply-expansion channel (\(\Delta m\)) is blocked. Renters still receive the cash dividend \(D\), but they are denied the promised long-term rent reductions. 
 
 Therefore, the LVT coalition mechanism must be paired with a \textbf{Upzoning Deregulation}. As the LVT rate escalates over the 10--15 year transition, the municipality must simultaneously eliminate single-family zoning in high-opportunity areas. By allowing duplexes, triplexes, and mid-rise apartments to be built on land that is now heavily taxed, the policy ensures that the downward pressure on land values translates directly into a massive expansion of housing supply.
+
+It is also crucial to distinguish between the financing of Tier~1 and Tier~2 housing. Private developers cannot finance Tier~1 Basic Shelter Pods through traditional debt markets, because expiring Tier~1 credits do not circulate as general capital and cannot serve as bank collateral. Therefore, Tier~1 housing is not built by private developers seeking profit. Instead, the municipality uses Tier~2 LVT revenue ($\phi_C$) to capitalize Municipal Cooperatives, which purchase the automated fabrication hardware and hire private contractors on fixed Tier~2 build contracts. Private developers are thus freed to focus exclusively on the Tier~2 market, building location, space, and luxury for citizens competing with earned Tier~2 capital. This bifurcation ensures that survival housing is a public utility, while premium housing remains a competitive market.
+
+A critical administrative vulnerability of LVT is assessor capture: if local clerks can be bribed to undervalue land, the tax base collapses. To prevent this, the Capped Homestead Exemption relies on an \textbf{Algorithmic Valuation Map (AVM)}. Land values are calculated using public, machine-readable data: recent transaction prices (stripped of building value using standardized depreciation curves), satellite imagery, and proximity to public transit. Because the valuation formula is open-source and the underlying data is public, assessor discretion is eliminated. Citizens can audit the algorithm, ensuring the tax base remains honest.
 
 % ------------------------------------------------------------------
 \section{The Banking Collateral and Transition Shock Model}
 % ------------------------------------------------------------------
 
-Even if the political coalition is secured, the transition to LVT poses a severe financial risk: \textbf{The Capitalization Shock}.
+Even if the political coalition is secured, the transition to LVT poses a severe financial risk: \textbf{The Capitalization Shock}. 
 
-Because LVT is levied on the unimproved value of land, the immediate effect of its introduction is to capitalize the tax into the land's selling price. If a property is worth \$1,000,000 with an immediate 80\% LVT, its market value would crash toward zero.
+Because LVT is levied on the unimproved value of land, the immediate effect of its introduction is to capitalize the tax into the land's selling price. If a property is worth \$1,000,000 with an immediate 80\% LVT, its market value would crash toward zero. 
 
 In the real world, banks hold mortgages on these properties. If land values collapse, the banking sector becomes insolvent, triggering a deflationary spiral and mass foreclosures. This is the ``Valley of Transition.'' To prevent a banking collapse, the transition requires a \textbf{Phased-In Split-Rate Escalation}. Rather than an overnight shock, the municipality shifts the tax burden off physical structures and onto unimproved land over a 10--15 year period. This allows banks to amortize the adjustment and prevents an overnight collateral crash.
 
 \subsection{LVT-Backed Transition Bonds}
 
-To further ensure banking stability, the transition requires a financial bridge. We propose \textbf{LVT-Backed Transition Bonds (LTBs)}.
+To further ensure banking stability, the transition requires a financial bridge. We propose \textbf{LVT-Backed Transition Bonds (LTBs)}. 
 
-The municipality issues LTBs to banks and mortgage holders, secured by the future stream of LVT revenue. Instead of forcing land values to crash overnight, the municipal government effectively buys out the capitalized land value. Banks swap their toxic, overvalued mortgage collateral for secure, municipality-backed bonds.
+The municipality issues LTBs to banks and mortgage holders, secured by the future stream of LVT revenue. Instead of forcing land values to crash overnight, the municipal government effectively buys out the capitalized land value. Banks swap their toxic, overvalued mortgage collateral for secure, municipality-backed bonds. 
 
 Let $M$ be the total outstanding mortgage collateral. The municipality issues bonds $B_L$ such that:
 \begin{equation}
@@ -177,11 +175,25 @@ Before Tier~1 infrastructure (the Automated Abundance Credits and Basic Shelter 
 
 Crucially, this levy is applied during the early transition phase (Years 1--5) when private firms still possess temporary pricing power before the full onset of the zero-margin Prisoner's Dilemma. As the Cooperative Buyout scales and firms transition to public ownership, the levy automatically phases out, preventing a double-taxation burden on distressed assets.
 
+\subsection{The Human Bridge: Transitional Employment and Survival}
+
+While the banking transition is stabilized by LTBs and the Merchant-Locked Automation Levy provides temporary cash relief, a purely cash-based transition risks the "Nihilism Trap" identified in our stress tests: displaced workers may feel useless and socially alienated, even if their basic needs are met. 
+
+To ensure human survival and dignity during the 15-year gap, the municipality implements a three-phase \textbf{Human Bridge Protocol}:
+
+\begin{enumerate}
+    \item \textbf{Phase 1 (Years 1--3): Transitional Basic Income (TBI).} Funded entirely by the Merchant-Locked Automation Levy, the TBI provides a survival floor for displaced workers. This is strictly temporary and is phased out as Tier~1 infrastructure comes online.
+    \item \textbf{Phase 2 (Years 4--10): The Bridge Jobs Program.} As the Strategic Infrastructure Fund (SIF) begins constructing Municipal Cooperatives, displaced workers are hired at Tier~2 wages to build the new automated infrastructure. Former truck drivers become logistics managers for Cooperative supply chains; former accountants become auditors for the Algorithmic Valuation Map; former construction workers oversee the robotic assembly of Tier~1 Shelter Pods. This ensures that human labor is actively used to build the very system that will eventually replace it.
+    \item \textbf{Phase 3 (Years 11--15): The Abundance Dividend.} Once the Cooperatives are fully operational and Tier~1 is guaranteed, the Bridge Jobs Program concludes. Displaced workers transition to the permanent Tier~2 Cooperative Dividend (Section 4.3), allowing them to pursue Status, Mastery, and human-centric labor without survival anxiety.
+\end{enumerate}
+
+This protocol ensures that the transition does not trigger a social collapse. Humans are not simply paid to sit at home; they are paid to actively build the infrastructure of their own liberation.
+
 % ------------------------------------------------------------------
 \section{The Cooperative Buyout and the Henry George Loop}
 % ------------------------------------------------------------------
 
-Paper I established that the core infrastructure of survival (vertical farms, solar grids, AI compute) must be transitioned into Municipal Cooperatives priced at marginal cost. This prevents the rise of Techno-Feudalism.
+Paper I established that the core infrastructure of survival (vertical farms, solar grids, AI compute) must be transitioned into Municipal Cooperatives priced at marginal cost. This prevents the rise of Techno-Feudalism. 
 
 However, private utilities and automated factories will not voluntarily surrender their capital. This section models the \textbf{Automation Prisoner's Dilemma} that forces private firms into distress, and demonstrates how LVT revenue is used to acquire them.
 
@@ -212,23 +224,22 @@ This buyout mechanism creates a self-reinforcing feedback loop:
     \item \textbf{LVT Capture:} The municipality taxes the unimproved value of land.
     \item \textbf{Strategic Buyout:} The LVT revenue is used to acquire failing automated utilities.
     \item \textbf{Marginal-Cost Pricing:} The utilities are converted into Cooperatives, driving the cost of essentials toward zero.
-    \item \textbf{Land Value Stabilization:} As essentials become free, the cost of living drops, stabilizing speculative land markets.
-
-\item \textbf{Cooperative Dividends:} Cooperatives price Tier 1 essentials at marginal cost to guarantee survival. However, they sell excess automated compute, energy, and premium production capacity to the Tier 2 private market at market-clearing prices. This surplus is paid back to citizens as a Tier 2 Shareholder Dividend.
+    \item \textbf{Land Value Stabilization:} As essentials become free, the cost of living drops, stabilizing speculative land markets. 
+    \item \textbf{Cooperative Dividends:} Cooperatives price Tier 1 essentials at marginal cost to guarantee survival. However, they sell excess automated compute, energy, and premium production capacity to the Tier 2 private market at market-clearing prices. This surplus is paid back to citizens as a Tier 2 Shareholder Dividend.
 \end{enumerate}
 
 % ------------------------------------------------------------------
 \section{Numerical Simulation: The 15-Year Transition}
 % ------------------------------------------------------------------
 
-To validate the structural logic of the transition architecture, we construct a stylized agent-based simulation of a municipal economy over a 15-year horizon ($T = 180$ months).
+To validate the structural logic of the transition architecture, we construct a stylized agent-based simulation of a municipal economy over a 15-year horizon ($T = 180$ months). 
 
 \subsection{Simulation Architecture}
 
 The economy consists of $N = 10{,}000$ heterogeneous voters, split into Renters (50\%), Homeowners (35\%), and Landlords (15\%). Incomes and land values are drawn from log-normal distributions. The simulation proceeds in discrete monthly steps:
 
 \begin{enumerate}
-    \item \textbf{Expected Voting (Section 2):} At $t=0$, agents vote based on their \textit{expected} net financial benefit over the 15-year horizon.
+    \item \textbf{Expected Voting (Section 2):} At $t=0$, agents vote based on their \textit{expected} net financial benefit over the 15-year horizon. Voters evaluate the policy assuming the constitutional lock holds; if voters anticipated that the exemption could be stripped by a simple majority, the homeowner coalition would collapse. This is why the policy must be passed as a constitutional referendum, requiring a supermajority to alter the exemption clause.
     \item \textbf{The Banking Bridge (Section 3):} The LVT rate is phased in linearly. We model an explicit \textit{Banking Solvency Index} calculated as the ratio of outstanding mortgage debt to the collapsing collateral value of land. LVT-Backed Transition Bonds absorb the shock.
     \item \textbf{The Henry George Loop (Section 4):} A portion of LVT revenue (\(\phi_C\)) is routed to the SIF. As private utilities face insolvency, the SIF purchases them and converts them to Cooperatives.
     \item \textbf{Counter-Coalition Dynamics:} We run two scenarios: one where the policy vector $\Theta = \{t, E, D\}$ is constitutionally locked, and one where landlords lobby to strip the homeowner exemption ($E=0$) mid-transition.
@@ -236,9 +247,9 @@ The economy consists of $N = 10{,}000$ heterogeneous voters, split into Renters 
 
 \subsection{Results}
 
-The stylized simulation illustrates the structural logic of the transition. First, the expected-voting calculation confirms that the 85\% coalition of renters and homeowners votes in favor, securing a democratic mandate.
+The stylized simulation illustrates the structural logic of the transition. First, the expected-voting calculation confirms that the 85\% coalition of renters and homeowners votes in favor, securing a democratic mandate. 
 
-Second, the banking model shows a stark divergence. Under the locked EAT package, the phased-in approach keeps the Banking Solvency Index stable. Under the landlord-lobbying scenario, stripping the exemption causes a collapse in homeowner collateral, triggering a banking crisis. This demonstrates why constitutional entrenchment of the exemption is non-negotiable.
+Second, the banking model shows a stark divergence. Under the locked EAT package, the phased-in approach keeps the Banking Solvency Index stable. Under the landlord-lobbying scenario, stripping the exemption causes a collapse in homeowner collateral and bondholder panic, triggering a banking crisis. This demonstrates why constitutional entrenchment of the exemption is non-negotiable.
 
 Third, the Henry George Loop is highly effective. As private utilities are driven to zero-margin distress by automation, the SIF uses LVT revenue to acquire them. By Year 15, over 90\% of the automated essential utilities have been transitioned into Municipal Cooperatives.
 
@@ -257,7 +268,7 @@ The Python simulation code is provided in Appendix~\ref{app:code}, and the gener
 
 The transition to a post-labor economy is not merely a technological challenge; it is a political and institutional one. Paper I proved that LVT and a Dual-Tier Currency are mathematically necessary to prevent rent capture. Paper II has shown how to implement them without triggering a political revolution or a financial collapse.
 
-By aligning the financial incentives of renters, homeowners, banks, and even distressed private utility owners, Effectual Abundance Theory provides a viable, incremental path to a stable automated economy. The Median-Voter model breaks the 147-year Georgist deadlock; the LVT-Backed Transition Bonds prevent a banking crisis; and the Henry George Loop transitions the robots into public ownership via market mechanisms rather than state coercion.
+By aligning the financial incentives of renters, homeowners, banks, and even distressed private utility owners, Effectual Abundance Theory provides a viable, incremental path to a stable automated economy. The Median-Voter model breaks the 147-year Georgist deadlock; the LVT-Backed Transition Bonds prevent a banking crisis; and the Henry George Loop transitions the robots into public ownership via market mechanisms rather than state coercion. 
 
 Future work must model the international dimensions of this transition. Just as capital is mobile, so too are the robots and the land. A single municipality can implement EAT, but a coordinated global network of EAT-aligned cities will be required to prevent cross-border arbitrage and ensure that automated abundance benefits all of humanity. This is the subject of Paper 3.
 
@@ -265,7 +276,9 @@ Future work must model the international dimensions of this transition. Just as 
 
 We acknowledge several limitations in the current modeling framework that represent critical frontiers for future research.
 
-\textbf{Political Behavior.} The Median-Voter model in Section 2 assumes voters evaluate policy strictly based on narrow net financial benefit. Real-world politics involves ideology, loss aversion, and organized interest groups. While the Capped Homestead Exemption and Equity-Deferral Rules are specifically designed to neutralize middle-class loss aversion, future work must incorporate behavioral game theory to model how landlords and real-estate lobbies attempt regulatory capture. Furthermore, federal or state-level legal constraints may preclude municipalities from unilaterally enacting zoning and tax reforms without higher-level approval.
+\textbf{Political Behavior.} The Median-Voter model in Section 2 assumes voters evaluate policy strictly based on narrow net financial benefit. Real-world politics involves ideology, loss aversion, and organized interest groups. While the Capped Homestead Exemption, Equity-Deferral Rule, and Secondary Plot Deferral are specifically designed to neutralize middle-class loss aversion, future work must incorporate behavioral game theory to model how landlords and real-estate lobbies attempt regulatory capture. 
+
+\textbf{Title-Splitting Loophole.} The Capped Homestead Exemption could be gamed by wealthy families who subdivide a single large plot into multiple sub-threshold titles, each falling below \(V_{\text{med}}\) or $2 \times V_{\text{med}}$. This loophole must be closed by requiring that exemptions apply to \emph{contiguous household holdings} rather than individual titles, preventing paper subdivision from defeating the tax base. Formalizing this anti-avoidance rule is left to future work.
 
 \textbf{Financial Market Complexity.} The LVT-Backed Transition Bonds modeled in Section 3 are a stylized proxy for a deeply complex banking system. Real mortgage markets operate under strict mark-to-market accounting rules and capital requirements. A transition of this magnitude would require coordinated regulatory adjustments, likely necessitating central bank intervention to backstop municipal bonds and adjust risk-weighting for financial institutions during the phase-in.
 
@@ -273,30 +286,28 @@ We acknowledge several limitations in the current modeling framework that repres
 
 \textbf{Simulation Calibration.} The Agent-Based Model in Section 5 is illustrative and parameterized to demonstrate structural incidence, not calibrated to empirical data. The 85\% winning coalition is an artifact of the chosen demographic distribution (50\% renters, 35\% homeowners); different population distributions will alter the political math.
 
+\textbf{Tier~1 Location Rationing.} While the Basic Shelter Pods guarantee physical survival, they introduce a non-price allocation problem: location. A free pod in the city center is inherently more valuable than a free pod in the periphery. Because Tier~1 credits cannot be used to bid up location, the municipality must design a rationing mechanism (e.g., waitlists, lotteries, or needs-based priority) for prime Tier~1 locations. If poorly designed, this system risks generating the same queues, resentment, and corruption as legacy public housing. Formalizing a fair, bribe-resistant location allocation mechanism is deferred to Paper 3.
+
 \textbf{International Capital Mobility.} The most significant limitation is that this paper models a closed municipal economy. In reality, capital and automated infrastructure are highly mobile. Unilateral implementation of EAT will trigger cross-border arbitrage: capital will flee to non-EAT jurisdictions, and AI monopolies will attempt to extract data and wealth via digital channels. This international dimension is the primary subject of Paper 3.
 
 % ------------------------------------------------------------------
 
 % ------------------------------------------------------------------
+\makeatletter
+\renewcommand\@biblabel[1]{}
+\makeatother
 \begin{thebibliography}{9}
 
 \bibitem{ali2026}
-Ali, A. (2026). \textit{Preventing Rent Capture in Post-Labor Economies: A Dual-Currency Agent-Based Model for Automated Abundance}. Working Paper, Zenodo. \url{https://doi.org}
+Ali, A. (2026). \textit{Rent, Subsistence, and Enforcement: A Dual-Tier Currency and Land Value Taxation for Post-Labor Economies}. Working Paper, Zenodo. \url{https://zenodo.org/records/24855242}
 
 \bibitem{george1879}
-George, H. (1879). \textit{Progress and Poverty: An Inquiry into the Cause of Industrial Depressions and of Increase of Want with Increase of Wealth}. D. Appleton and Company.
+George, H. (1879). \textit{Progress and Poverty}. D. Appleton and Company.
 
 \bibitem{machiavelli1513}
-Machiavelli, N. (1513). \textit{The Prince} (\textit{Il Principe}). Antonio Blado d'Asola.
-
-\bibitem{meltzer1981}
-Meltzer, A. H., \& Richard, S. F. (1981). A rational theory of the size of government. \textit{Journal of Political Economy}, 89(5), 914--927.
-
-\bibitem{stiglitz1977}
-Stiglitz, J. E. (1977). The theory of local public goods. In M. S. Feldstein \& R. P. Inman (Eds.), \textit{The Economics of Public Services} (pp. 274--333). Palgrave Macmillan.
+Machiavelli, N. (1513). \textit{The Prince}.
 
 \end{thebibliography}
-
 
 % ------------------------------------------------------------------
 \newpage
@@ -304,9 +315,9 @@ Stiglitz, J. E. (1977). The theory of local public goods. In M. S. Feldstein \& 
 \section{Reproducible Code}\label{app:code}
 % ------------------------------------------------------------------
 
-Save as \texttt{paper2\_transition.py}. Requires \texttt{numpy} and \texttt{matplotlib}.
+Save as \texttt{paper2\_transition.py}. Requires \texttt{numpy} and \texttt{matplotlib}. 
 
-\begin{lstlisting}[style=pythonstyle, caption={15-Year Transition Agent-Based Simulation with Ground Rent and Budget Constraints}, label={lst:paper2_code}]
+\begin{lstlisting}[style=pythonstyle, caption={15-Year Transition Agent-Based Simulation with Ground Rent, Budget Constraints, and Secondary Plot Deferral}, label={lst:paper2_code}]
 import numpy as np
 import matplotlib.pyplot as plt
 
@@ -373,17 +384,27 @@ def run_transition(allow_lobbying=False):
             exemption_active[year] = 1
 
         # --- TAX CALCULATION (On Ground Rent, not Selling Price) ---
+                # --- TAX CALCULATION (On Ground Rent, not Selling Price) ---
         tax_base = 0
         for i in range(N_VOTERS):
             if voter_types[i] == 3: # Landlord
                 tax_base += ground_rents[i]
             elif voter_types[i] == 2: # Homeowner
                 if exemption_active[year] == 0:
+                    # Exemption stripped by lobbying
                     tax_base += ground_rents[i]
                 else:
-                    # Capped Homestead Exemption
-                    if land_values[i] > median_home_value:
-                        tax_base += (ground_rents[i] - (median_home_value * 0.05))
+                    # Combined Household Deferral (Primary + Secondary Plot)
+                    # Tax is only applied to total land value above 3x the median
+                    threshold = median_home_value * 3.0
+
+                    if land_values[i] > threshold:
+                        excess_land_value = land_values[i] - threshold
+                        # Convert excess land value to ground rent equivalent (5%)
+                        tax_base += (excess_land_value * 0.05)
+                    else:
+                        # Fully deferred (Below threshold)
+                        tax_base += 0
 
         lvt_revenue = tax_base * current_lvt
 
@@ -503,6 +524,7 @@ axs[2].legend(lines + lines2, labels + labels2, loc='upper left')
 plt.tight_layout()
 plt.savefig('paper2_transition_simulation.png')
 plt.show()
+
 \end{lstlisting}
 
 \end{document}
